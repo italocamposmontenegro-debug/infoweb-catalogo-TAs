@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catálogo de Tecnologías Asistivas</title>
+  <meta name="description" content="Catálogo digital de Tecnologías Asistivas (TA) gratuitas para inclusión: visual, auditiva, motriz, cognitiva y comunicación (CAA)."/>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg1:#667eea;--bg2:#764ba2;--ink:#2d3748;--card:#fff;--shadow:rgba(0,0,0,.3);
+      --header1:#1e3a8a;--header2:#3b82f6;--rail:#e5e7eb;--muted:#64748b;--title:#1e293b
+    }
+    body{
+      font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+      background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 100%);
+      color:var(--ink); line-height:1.6; padding:20px
+    }
+    .container{max-width:1400px;margin:0 auto;background:var(--card);
+      border-radius:20px;box-shadow:0 20px 60px var(--shadow);overflow:hidden}
+    header{
+      background:linear-gradient(135deg,var(--header1) 0%,var(--header2) 100%);
+      color:#fff; padding:60px 40px; text-align:center; position:relative; overflow:hidden
+    }
+    header::before{
+      content:''; position:absolute; inset:0;
+      background:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 120%22><path d=%22M0,0 Q300,80 600,40 T1200,60 L1200,120 L0,120 Z%22 fill=%22rgba(255,255,255,0.1)%22/></svg>')
+      no-repeat bottom / cover;
+    }
+    header h1{font-size:2.8em;margin-bottom:15px;font-weight:700;position:relative;z-index:1;text-shadow:2px 2px 4px rgba(0,0,0,.2)}
+    header p{font-size:1.3em;opacity:.95;position:relative;z-index:1;max-width:900px;margin:0 auto}
+    .intro{padding:40px;background:linear-gradient(to right,#f0f9ff,#e0f2fe);border-bottom:3px solid var(--header2)}
+    .intro p{font-size:1.1em;color:#1e40af;max-width:1000px;margin:0 auto;text-align:center;line-height:1.8}
+    .legend{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;padding:30px;background:#f8fafc;border-radius:12px;margin:30px 40px}
+    .legend-item{display:flex;align-items:center;gap:10px}
+    .legend-color{width:30px;height:30px;border-radius:8px}
+    .legend-text{font-weight:600;color:#334155}
+    .section{padding:50px 40px;border-bottom:2px solid var(--rail)}
+    .section:nth-child(even){background:#f9fafb}
+    .section-header{text-align:center;margin-bottom:40px}
+    .section-number{display:inline-block;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:8px 20px;border-radius:25px;font-size:.9em;font-weight:600;margin-bottom:15px}
+    .section-title{font-size:2.2em;color:var(--title);margin-bottom:15px;font-weight:700}
+    .section-subtitle{font-size:1.1em;color:var(--muted);max-width:800px;margin:0 auto}
+    .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px;margin-top:40px}
+    .card{background:#fff;border-radius:15px;padding:30px;box-shadow:0 4px 15px rgba(0,0,0,.1);transition:transform .3s ease,box-shadow .3s ease;border-top:4px solid;position:relative}
+    .card:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,.15)}
+    .visual .card{border-color:#ef4444}
+    .auditiva .card{border-color:#f59e0b}
+    .motriz .card{border-color:#10b981}
+    .cognitiva .card{border-color:#8b5cf6}
+    .comunicacion .card{border-color:#06b6d4}
+    .card-icon{width:60px;height:60px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2em;margin-bottom:20px}
+    .visual .card-icon{background:linear-gradient(135deg,#fee2e2,#fecaca)}
+    .auditiva .card-icon{background:linear-gradient(135deg,#fef3c7,#fde68a)}
+    .motriz .card-icon{background:linear-gradient(135deg,#d1fae5,#a7f3d0)}
+    .cognitiva .card-icon{background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
+    .comunicacion .card-icon{background:linear-gradient(135deg,#cffafe,#a5f3fc)}
+    .card h3{font-size:1.5em;color:var(--title);margin-bottom:15px;font-weight:700}
+    .card-description{font-size:1em;color:#475569;margin-bottom:20px;min-height:60px}
+    .card-info{margin-bottom:15px}
+    .info-label{font-weight:600;color:#334155;font-size:.9em;margin-bottom:5px;display:block}
+    .info-text{color:#64748b;font-size:.95em;line-height:1.5}
+    .card-link{display:inline-block;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:15px;transition:all .3s ease;font-size:.9em}
+    .card-link:hover{transform:translateX(5px);box-shadow:0 4px 12px rgba(102,126,234,.4)}
+    .tag{display:inline-block;background:#f1f5f9;color:#475569;padding:4px 12px;border-radius:15px;font-size:.85em;margin-right:8px;margin-top:5px;font-weight:500}
+    .tag.gratuito{background:#dcfce7;color:#166534}
+    footer{background:#1e293b;color:#fff;padding:40px;text-align:center}
+    footer p{font-size:1em;opacity:.9}
+    @media (max-width:768px){
+      header h1{font-size:2em} header p{font-size:1.1em}
+      .section-title{font-size:1.8em} .cards-grid{grid-template-columns:1fr}
+      .section{padding:30px 20px} .legend{margin:20px}
+    }
+    /* Accesibilidad mínima */
+    a:focus,button:focus{outline:3px solid #94a3b8;outline-offset:2px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Catálogo Digital de Tecnologías Asistivas</h1>
+      <p>Soluciones Gratuitas de Alta Tecnología para la Inclusión Digital</p>
+    </header>
+
+    <div class="intro">
+      <p>Este catálogo compila una selección de <strong>Tecnologías Asistivas (TA)</strong> digitales de acceso libre que apoyan la funcionalidad, la comunicación y la autonomía de personas con diversas discapacidades. Todas las herramientas listadas son de clasificación gratuita y representan soluciones basadas en evidencia para la promoción de la inclusión digital.</p>
+    </div>
+
+    <div class="legend" aria-label="Leyenda de categorías">
+      <div class="legend-item">
+        <div class="legend-color" style="background:linear-gradient(135deg,#fee2e2,#fecaca)"></div>
+        <span class="legend-text">Visual</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background:linear-gradient(135deg,#fef3c7,#fde68a)"></div>
+        <span class="legend-text">Auditiva</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)"></div>
+        <span class="legend-text">Motriz</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)"></div>
+        <span class="legend-text">Cognitiva</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background:linear-gradient(135deg,#cffafe,#a5f3fc)"></div>
+        <span class="legend-text">Comunicación</span>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 1: VISUAL -->
+    <section class="section visual">
+      <div class="section-header">
+        <div class="section-number">SECCIÓN 1</div>
+        <h2 class="section-title">Tecnologías para la Discapacidad Visual</h2>
+        <p class="section-subtitle">Herramientas diseñadas para convertir contenido visual en información auditiva o táctil, facilitando la movilidad y la interacción social</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">👁️</div>
+          <h3>NVDA</h3>
+          <p class="card-description">Lector de pantalla gratuito de código abierto para PC Windows que convierte a voz el contenido visual de la pantalla.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Personas ciegas o con baja visión</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Permite usar el computador sin ver, accediendo a todas las funciones del sistema operativo</p>
+          </div>
+          <span class="tag">Software PC</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://www.nvda.es" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">📱</div>
+          <h3>Seeing AI</h3>
+          <p class="card-description">Aplicación móvil gratuita de Microsoft que utiliza Inteligencia Artificial para describir el entorno visual.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Personas con ceguera o visión reducida</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Lee textos impresos, identifica objetos y reconoce rostros mediante IA</p>
+          </div>
+          <span class="tag">App Móvil</span>
+          <span class="tag">IA</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://www.microsoft.com/en-us/ai/seeing-ai" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">🤝</div>
+          <h3>Be My Eyes</h3>
+          <p class="card-description">Aplicación que conecta por video a personas ciegas con voluntarios videntes para asistencia en tiempo real.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Personas con discapacidad visual (ciegas o baja visión)</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Permite recibir asistencia visual en tiempo real para tareas cotidianas</p>
+          </div>
+          <span class="tag">App Móvil</span>
+          <span class="tag">Colaborativo</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://www.bemyeyes.com" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">🗺️</div>
+          <h3>Lazarillo App</h3>
+          <p class="card-description">Aplicación GPS accesible que guía mediante audio al usuario por entornos urbanos.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Personas ciegas o con baja visión (orientación y movilidad)</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Informa sobre calles, intersecciones, comercios y puntos de interés cercanos, facilitando la movilidad autónoma</p>
+          </div>
+          <span class="tag">App Móvil</span>
+          <span class="tag">GPS</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://play.google.com/store/apps/details?id=com.lazarillo" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: AUDITIVA -->
+    <section class="section auditiva">
+      <div class="section-header">
+        <div class="section-number">SECCIÓN 2</div>
+        <h2 class="section-title">Tecnologías para la Discapacidad Auditiva</h2>
+        <p class="section-subtitle">Soluciones centradas en la amplificación del sonido y la transcripción de voz para facilitar la comunicación</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">🔊</div>
+          <h3>Sound Amplifier</h3>
+          <p class="card-description">Aplicación de Google para Android que amplifica y mejora los sonidos del entorno a través de auriculares.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Personas con pérdida auditiva parcial (usuarios de audífonos o con dificultades para oír)</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Ayuda a escuchar mejor conversaciones o alertas en ambientes ruidosos</p>
+          </div>
+          <span class="tag">App Móvil</span>
+          <span class="tag">Android</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://play.google.com/store/apps/details?id=com.google.android.accessibility.soundamplifier" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">💬</div>
+          <h3>Transcripción Instantánea</h3>
+          <p class="card-description">Aplicación de Google que convierte lo capturado por el micrófono en texto, en tiempo real.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Personas sordas o con hipoacusia y su entorno comunicativo</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Muestra subtítulos en vivo de conversaciones y sonidos, facilitando la comunicación</p>
+          </div>
+          <span class="tag">App Móvil</span>
+          <span class="tag">Reconocimiento de Voz</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://play.google.com/store/apps/details?id=com.google.audio.hearing.visualization.accessibility.scribe" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">🎭</div>
+          <h3>SignArte</h3>
+          <p class="card-description">Aplicación móvil gratuita que ofrece información sobre lugares culturales accesibles para personas sordas en España.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Comunidad sorda (usuarios de Lengua de Señas) en entornos culturales</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Incluye descripciones en texto y vídeos en Lengua de Signos Española</p>
+          </div>
+          <span class="tag">App Móvil</span>
+          <span class="tag">Cultura Accesible</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://play.google.com/store/apps/details?id=com.signarte" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: MOTRIZ -->
+    <section class="section motriz">
+      <div class="section-header">
+        <div class="section-number">SECCIÓN 3</div>
+        <h2 class="section-title">Tecnologías para la Discapacidad Motriz</h2>
+        <p class="section-subtitle">Métodos alternativos para controlar dispositivos digitales sin el uso de las manos y apoyo a la movilidad física</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">🎤</div>
+          <h3>Voice Access</h3>
+          <p class="card-description">Aplicación de Google para Android que permite controlar el dispositivo mediante comandos de voz.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Personas con movilidad reducida en miembros superiores o dificultad para manejar pantallas táctiles</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Permite abrir apps, navegar menús y escribir texto sin usar las manos</p>
+          </div>
+          <span class="tag">App Móvil</span>
+          <span class="tag">Control por Voz</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://play.google.com/store/apps/details?id=com.google.android.apps.accessibility.voiceaccess" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">🖱️</div>
+          <h3>eViacam</h3>
+          <p class="card-description">Software para PC que reemplaza el uso del ratón, permitiendo mover el cursor con movimientos de cabeza.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Personas con discapacidad motriz que impide usar mouse convencional (ej. tetraplejia, ELA)</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Utiliza una webcam común para emular clicks con gestos, no requiere hardware especial</p>
+          </div>
+          <span class="tag">Software PC</span>
+          <span class="tag">Seguimiento de Cabeza</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://sourceforge.net/projects/eviacam/" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">♿</div>
+          <h3>Accessibility Plus</h3>
+          <p class="card-description">Aplicación móvil que utiliza geolocalización para localizar puntos de interés accesibles cercanos.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Personas con movilidad reducida (usuarios de silla de ruedas u otras ayudas físicas)</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Ayuda a planificar rutas sin barreras, permite añadir lugares faltantes y reportar incidencias de accesibilidad</p>
+          </div>
+          <span class="tag">App Móvil</span>
+          <span class="tag">Geolocalización</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://www.fundacionvodafone.es/conocenos/proyectos/accessibility-plus" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: COGNITIVA -->
+    <section class="section cognitiva">
+      <div class="section-header">
+        <div class="section-number">SECCIÓN 4</div>
+        <h2 class="section-title">Tecnologías para la Discapacidad Cognitiva</h2>
+        <p class="section-subtitle">Herramientas enfocadas en la estructuración de rutinas, anticipación de eventos y apoyo visual para la memoria</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">📅</div>
+          <h3>Día a Día</h3>
+          <p class="card-description">Aplicación que permite llevar un registro visual diario de actividades y rutinas mediante pictogramas.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Personas con trastorno del espectro autista, discapacidad intelectual o problemas de memoria</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Funciona como un calendario con pictogramas para anticipar eventos, estructurar tareas cotidianas y apoyar la comunicación</p>
+          </div>
+          <span class="tag">App Móvil</span>
+          <span class="tag">Soporte de Rutinas</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://www.fundacionorange.es/aplicaciones/dia-a-dia/" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">📋</div>
+          <h3>PictogramAgenda</h3>
+          <p class="card-description">Aplicación multiplataforma que permite crear secuencias visuales de actividades con pictogramas.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Personas con discapacidad cognitiva que requieren apoyo visual para planificar (autismo, discapacidad intelectual)</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Ayuda a señalar de forma sencilla qué tareas o eventos van a ocurrir y en qué orden, brindando seguridad y mejor comprensión del entorno</p>
+          </div>
+          <span class="tag">Multiplataforma</span>
+          <span class="tag">Soporte Visual</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://pictogramagenda.com" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: COMUNICACIÓN (CAA) -->
+    <section class="section comunicacion">
+      <div class="section-header">
+        <div class="section-number">SECCIÓN 5</div>
+        <h2 class="section-title">Tecnologías para la Comunicación (CAA)</h2>
+        <p class="section-subtitle">Comunicadores Aumentativos y Alternativos para personas con dificultad severa del habla</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">💭</div>
+          <h3>LetMeTalk</h3>
+          <p class="card-description">Comunicador aumentativo para Android/iOS con más de 9.000 pictogramas ARASAAC para armar frases leídas en voz sintética.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Personas con dificultad severa del habla (autismo, parálisis cerebral, ELA)</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Permite agregar fotos propias y utiliza una voz sintética para leer las frases armadas</p>
+          </div>
+          <span class="tag">App Móvil</span>
+          <span class="tag">CAA</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://apps.apple.com/app/letmetalk/id919990138" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">👀</div>
+          <h3>Look to Speak</h3>
+          <p class="card-description">Aplicación experimental de Google que utiliza el movimiento de los ojos para comunicarse mediante selección visual de frases.</p>
+          <div class="card-info">
+            <span class="info-label">Público Objetivo:</span>
+            <p class="info-text">Personas con movilidad muy reducida y sin habla (ELA u otras parálisis)</p>
+          </div>
+          <div class="card-info">
+            <span class="info-label">Funcionalidad Destacada:</span>
+            <p class="info-text">Permite seleccionar frases mirando hacia izquierda/derecha, usando la cámara frontal del dispositivo</p>
+          </div>
+          <span class="tag">App Móvil</span>
+          <span class="tag">Seguimiento Ocular</span>
+          <span class="tag gratuito">Gratuito</span>
+          <a class="card-link" href="https://experiments.withgoogle.com/look-to-speak" target="_blank" rel="noopener">Acceder →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 · Catálogo de Tecnologías Asistivas · Desarrollado para fines educativos y de inclusión.</p>
+    </footer>
+  </div>
+</body>
+</html>
